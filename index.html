@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cinco Cumbres | Expediciones de Altura</title>
+    <meta name="description" content="Turismo aventura premium en Córdoba. Trekking Cerro Champaquí.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        'rock': '#0a0a0a',
+                        'stone': '#1c1c1c',
+                        'neon-orange': '#FF4500', // International Safety Orange
+                        'mist': 'rgba(255,255,255,0.08)'
+                    },
+                    backgroundImage: {
+                        'noise': "url('https://grainy-gradients.vercel.app/noise.svg')",
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* RESET & CORE */
+        html, body { overflow-x: hidden; background-color: #0a0a0a; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        
+        /* Topographic Background Pattern */
+        .topo-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Custom UI Elements */
+        .glass-card {
+            background: rgba(28, 28, 28, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Text Stroke Effect */
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+            color: transparent;
+        }
+
+        /* Horizontal Scroll Snap for Mobile */
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+        
+        /* Hide Scrollbar but keep functionality */
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Loader */
+        #loader { transition: opacity 0.6s ease-out, visibility 0.6s; }
+
+        /* Modal Transitions */
+        .modal-overlay { transition: opacity 0.3s ease; opacity: 0; pointer-events: none; }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+        .modal-content { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY(100%); }
+        .modal-overlay.open .modal-content { transform: translateY(0); }
+
+        /* Accordion */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .accordion-item.active .accordion-content { max-height: 500px; }
+        .accordion-icon { transition: transform 0.3s; }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); color: #FF4500; }
+    </style>
+</head>
+<body class="text-gray-200 antialiased topo-bg relative selection:bg-neon-orange selection:text-black">
+
+    <!-- PRELOADER -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-rock flex items-center justify-center">
+        <div class="text-center">
+            <i class="fa-solid fa-mountain text-6xl text-neon-orange animate-pulse mb-4"></i>
+            <h2 class="font-display font-bold text-white tracking-widest text-xl">5CUMBRES</h2>
+            <div class="mt-2 w-32 h-1 bg-gray-800 rounded-full overflow-hidden mx-auto">
+                <div class="h-full bg-neon-orange w-0 animate-[load_1.5s_ease-out_forwards]"></div>
+            </div>
+        </div>
+        <style> @keyframes load { 0% {width:0%} 100% {width:100%} } </style>
+    </div>
+
+    <!-- FIXED MOBILE CTA (Bottom Right) -->
+    <a href="https://wa.me/5493544687142" class="fixed bottom-6 right-6 z-40 bg-neon-orange text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(255,69,0,0.4)] animate-bounce hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- NAV (Minimalist) -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center mix-blend-difference text-white">
+        <a href="#" class="font-display font-bold text-xl tracking-tighter">5CUMBRES</a>
+        <button onclick="document.getElementById('mobile-menu').classList.remove('translate-x-full')" class="text-lg">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+    </nav>
+
+    <!-- FULLSCREEN MENU -->
+    <div id="mobile-menu" class="fixed inset-0 bg-rock z-[60] transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-between p-8">
+        <div class="flex justify-end">
+            <button onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')" class="text-white text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6 font-display text-5xl font-bold text-white uppercase">
+            <a href="#hero" onclick="closeMenu()" class="hover:text-neon-orange transition-colors">Inicio</a>
+            <a href="#catalog" onclick="closeMenu()" class="hover:text-neon-orange transition-colors">Expediciones</a>
+            <a href="#about" onclick="closeMenu()" class="hover:text-neon-orange transition-colors">Nosotros</a>
+            <a href="#faq" onclick="closeMenu()" class="hover:text-neon-orange transition-colors">Preguntas</a>
+            <a href="#contact" onclick="closeMenu()" class="hover:text-neon-orange transition-colors">Contacto</a>
+        </div>
+        <div class="text-gray-500 font-mono text-sm">
+            <p>VALLE DE TRASLASIERRA</p>
+            <p>CÓRDOBA, ARGENTINA</p>
+        </div>
+    </div>
+
+    <!-- HERO SECTION (Cinematic) -->
+    <section id="hero" class="relative h-screen w-full overflow-hidden flex flex-col justify-end pb-20 px-6">
+        <!-- Background Video/Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-t from-rock via-rock/50 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80" alt="Montaña Córdoba" class="w-full h-full object-cover opacity-60 scale-110 animate-[pulse_10s_ease-in-out_infinite]">
+        </div>
+        
+        <div class="relative z-20 max-w-lg">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-2 h-2 bg-neon-orange rounded-full animate-ping"></span>
+                <span class="font-mono text-xs text-neon-orange tracking-widest uppercase">Próxima Salida: Marzo 2025</span>
+            </div>
+            <h1 class="font-display text-6xl md:text-8xl font-black text-white leading-[0.85] tracking-tight mb-6">
+                ROMPE <br> <span class="text-outline">TUS</span> <br> LÍMITES
+            </h1>
+            <p class="text-gray-300 font-light text-lg mb-8 max-w-xs leading-snug">
+                Trekking de alta montaña y turismo aventura. <br> <span class="text-white font-bold">No somos guías, somos tu equipo.</span>
+            </p>
+            <a href="#catalog" class="inline-flex items-center gap-3 text-white border-b border-neon-orange pb-1 hover:text-neon-orange transition-colors font-mono uppercase text-sm tracking-widest">
+                Explorar Rutas <i class="fa-solid fa-arrow-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- MARQUEE (Infinite Scroll Text) -->
+    <div class="bg-neon-orange py-3 overflow-hidden border-y border-black relative z-20 -rotate-1 shadow-xl">
+        <div class="whitespace-nowrap animate-marquee font-display font-bold text-black text-lg uppercase tracking-wider flex gap-8">
+            <span>• Cerro Champaquí 2790msnm</span>
+            <span>• Trekking Nocturno</span>
+            <span>• Cruce de Valles</span>
+            <span>• Rappel & Escalada</span>
+            <span>• Guías Habilitados</span>
+            <span>• Cerro Champaquí 2790msnm</span>
+            <span>• Trekking Nocturno</span>
+            <span>• Cruce de Valles</span>
+        </div>
+    </div>
+
+    <!-- INTRO "MANIFESTO" -->
+    <section id="about" class="py-20 px-6 bg-rock relative">
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="font-display text-4xl text-white font-bold mb-6">EL PODER DE <br><span class="text-neon-orange">LA MENTE.</span></h2>
+                <p class="text-gray-400 mb-6 font-light leading-relaxed">
+                    La montaña no distingue entre fuertes y débiles, solo entre quienes se rinden y quienes siguen. En <strong>Cinco Cumbres</strong>, gestionamos la logística, la seguridad y la ruta. Tú pones la voluntad.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="p-4 border border-white/10 rounded-lg">
+                        <i class="fa-solid fa-shield-halved text-neon-orange text-xl mb-2"></i>
+                        <h4 class="text-white font-bold text-sm">Seguridad Satelital</h4>
+                    </div>
+                    <div class="p-4 border border-white/10 rounded-lg">
+                        <i class="fa-solid fa-campground text-neon-orange text-xl mb-2"></i>
+                        <h4 class="text-white font-bold text-sm">Refugios VIP</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="rounded-lg grayscale hover:grayscale-0 transition-all duration-500 rotate-3 hover:rotate-0 border border-white/10">
+                <div class="absolute -bottom-4 -left-4 bg-stone p-4 border border-white/10 rounded shadow-2xl">
+                    <p class="font-mono text-neon-orange text-xs">UBICACIÓN ACTUAL</p>
+                    <p class="text-white font-bold">Base Cerro Champaquí</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOGO (Horizontal Scroll on Mobile - THE FIX) -->
+    <section id="catalog" class="py-20 bg-stone relative">
+        <div class="px-6 mb-10 flex justify-between items-end">
+            <div>
+                <span class="font-mono text-xs text-neon-orange mb-2 block">EXPEDICIONES 2025</span>
+                <h2 class="font-display text-3xl md:text-5xl text-white font-bold">ELIGE TU CIMA</h2>
+            </div>
+            <div class="hidden md:flex gap-2">
+                <button class="w-10 h-10 border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-colors"><i class="fa-solid fa-arrow-left"></i></button>
+                <button class="w-10 h-10 border border-white/20 rounded-full text-white hover:bg-white hover:text-black transition-colors"><i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Scroll Container -->
+        <div class="flex overflow-x-auto snap-x-mandatory hide-scroll gap-4 px-6 pb-8 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
+            
+            <!-- Card 1 (Modificado con onclick) -->
+            <div class="min-w-[85vw] md:min-w-0 snap-center relative group h-[450px] rounded-2xl overflow-hidden border border-white/10">
+                <img src="https://i.pinimg.com/1200x/d3/c9/ee/d3c9eed85cabf125d1e8ecc23e60c97e.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-neon-orange text-black text-xs font-bold px-2 py-1 rounded uppercase">Más Popular</div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <h3 class="font-display text-2xl text-white font-bold uppercase italic">Champaquí <br>3 Días</h3>
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-mono">DIFICULTAD</span>
+                            <div class="flex gap-1 text-neon-orange text-xs"><i class="fa-solid fa-circle"></i><i class="fa-solid fa-circle"></i><i class="fa-solid fa-circle"></i><i class="fa-regular fa-circle"></i></div>
+                        </div>
+                        <button onclick="openModal('champa')" class="bg-white/10 backdrop-blur border border-white/20 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-neon-orange hover:border-neon-orange transition-all">
+                            Ver Info <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 (Modificado con onclick) -->
+            <div class="min-w-[85vw] md:min-w-0 snap-center relative group h-[450px] rounded-2xl overflow-hidden border border-white/10">
+                <img src="https://i.pinimg.com/736x/c5/b3/d3/c5b3d3c1b5764e6617cf9f23d58531cf.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <h3 class="font-display text-2xl text-white font-bold uppercase italic">Remanso <br>Cuadrado</h3>
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-mono">DIFICULTAD</span>
+                            <div class="flex gap-1 text-neon-orange text-xs"><i class="fa-solid fa-circle"></i><i class="fa-solid fa-circle"></i><i class="fa-regular fa-circle"></i><i class="fa-regular fa-circle"></i></div>
+                        </div>
+                        <button onclick="openModal('remanso')" class="bg-white/10 backdrop-blur border border-white/20 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-neon-orange hover:border-neon-orange transition-all">
+                            Ver Info <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 (Modificado con onclick) -->
+            <div class="min-w-[85vw] md:min-w-0 snap-center relative group h-[450px] rounded-2xl overflow-hidden border border-white/10">
+                <img src="https://i.pinimg.com/736x/d5/a1/f2/d5a1f2ad6168a0aa1f7f99a10c758e43.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <h3 class="font-display text-2xl text-white font-bold uppercase italic">Atardecer <br>En Altura</h3>
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="flex flex-col">
+                            <span class="text-xs text-gray-400 font-mono">DIFICULTAD</span>
+                            <div class="flex gap-1 text-neon-orange text-xs"><i class="fa-solid fa-circle"></i><i class="fa-regular fa-circle"></i><i class="fa-regular fa-circle"></i><i class="fa-regular fa-circle"></i></div>
+                        </div>
+                        <button onclick="openModal('atardecer')" class="bg-white/10 backdrop-blur border border-white/20 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-neon-orange hover:border-neon-orange transition-all">
+                            Ver Info <i class="fa-solid fa-plus ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Mobile Swipe Indicator -->
+        <div class="flex justify-center gap-2 mt-4 md:hidden">
+            <div class="w-2 h-2 rounded-full bg-neon-orange"></div>
+            <div class="w-2 h-2 rounded-full bg-gray-700"></div>
+            <div class="w-2 h-2 rounded-full bg-gray-700"></div>
+        </div>
+    </section>
+
+    <!-- DATA & STATS -->
+    <section class="py-16 px-6 bg-rock border-t border-white/5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <span class="block font-display text-3xl font-bold text-white">4.3k</span>
+                <span class="text-xs font-mono text-gray-500 uppercase">Seguidores</span>
+            </div>
+            <div>
+                <span class="block font-display text-3xl font-bold text-white">100%</span>
+                <span class="text-xs font-mono text-gray-500 uppercase">Seguridad</span>
+            </div>
+            <div>
+                <span class="block font-display text-3xl font-bold text-white">764</span>
+                <span class="text-xs font-mono text-gray-500 uppercase">Salidas</span>
+            </div>
+            <div>
+                <span class="block font-display text-3xl font-bold text-white">5.0</span>
+                <span class="text-xs font-mono text-gray-500 uppercase">Calificación</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCION: FAQ (PREGUNTAS) -->
+    <section id="faq" class="py-20 px-6 bg-stone relative">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-neon-orange font-mono text-xs uppercase tracking-widest">Dudas Frecuentes</span>
+                <h2 class="font-display text-3xl md:text-4xl text-white font-bold mt-2">ANTES DE SUBIR</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="glass-card rounded-lg overflow-hidden accordion-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center text-white font-bold hover:text-neon-orange transition-colors" onclick="toggleAccordion(this)">
+                        <span>¿Necesito experiencia previa?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-gray-500"></i>
+                    </button>
+                    <div class="accordion-content bg-black/30">
+                        <div class="p-6 pt-0 text-gray-400 text-sm leading-relaxed">
+                            Depende de la excursión. Para el Champaquí de 3 días se recomienda buen estado físico y resistencia aeróbica. Para Remanso Cuadrado o Atardecer, la dificultad es menor y apta para familias activas.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="glass-card rounded-lg overflow-hidden accordion-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center text-white font-bold hover:text-neon-orange transition-colors" onclick="toggleAccordion(this)">
+                        <span>¿Qué incluye el servicio?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-gray-500"></i>
+                    </button>
+                    <div class="accordion-content bg-black/30">
+                        <div class="p-6 pt-0 text-gray-400 text-sm leading-relaxed">
+                            Nuestras tarifas incluyen: Guías habilitados por la provincia, seguros de accidentes personales, comunicación satelital, todas las comidas de marcha y gestión de reservas en refugios.
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="glass-card rounded-lg overflow-hidden accordion-item">
+                    <button class="w-full p-6 text-left flex justify-between items-center text-white font-bold hover:text-neon-orange transition-colors" onclick="toggleAccordion(this)">
+                        <span>¿Cómo reservo mi lugar?</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon text-gray-500"></i>
+                    </button>
+                    <div class="accordion-content bg-black/30">
+                        <div class="p-6 pt-0 text-gray-400 text-sm leading-relaxed">
+                            Se reserva abonando el 50% del valor total mediante transferencia bancaria. El saldo restante se abona antes de iniciar la excursión. ¡Los cupos son limitados!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCION: CONTACTO (FORMULARIO WHATSAPP) -->
+    <section id="contact" class="py-20 px-6 bg-rock border-t border-white/5">
+        <div class="max-w-4xl mx-auto glass-card p-8 md:p-12 rounded-2xl relative overflow-hidden">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="font-display text-4xl text-white font-bold mb-4">INICIAR <br> AVENTURA</h2>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Completa tus datos. Te responderemos vía WhatsApp con la disponibilidad real y el itinerario detallado.
+                    </p>
+                    <div class="flex items-center gap-3 text-gray-300 mb-2">
+                        <i class="fa-brands fa-whatsapp text-green-500"></i> +54 9 3544 68-7142
+                    </div>
+                    <div class="flex items-center gap-3 text-gray-300">
+                        <i class="fa-solid fa-envelope text-gray-500"></i> info@cincocumbres.com
+                    </div>
+                </div>
+
+                <form onsubmit="sendToWhatsapp(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-xs text-gray-500 uppercase font-bold mb-2">Tu Nombre</label>
+                        <input type="text" id="name" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-neon-orange transition-colors rounded-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-500 uppercase font-bold mb-2">Excursión</label>
+                        <select id="tour-select" class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-neon-orange transition-colors rounded-none appearance-none">
+                            <option value="Champaqui" class="bg-stone">Champaquí 3 Días</option>
+                            <option value="Remanso" class="bg-stone">Remanso Cuadrado</option>
+                            <option value="Atardecer" class="bg-stone">Atardecer Serrano</option>
+                            <option value="Consulta General" class="bg-stone">Otra Consulta</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-neon-orange text-black font-bold py-4 rounded hover:bg-white transition-colors uppercase tracking-wider flex justify-center gap-2 items-center">
+                        Enviar Consulta <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COMPLETO -->
+    <footer class="bg-black pt-16 pb-8 px-6 border-t border-white/10">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="md:col-span-1">
+                <a href="#" class="font-display font-bold text-2xl text-white flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-mountain text-neon-orange"></i> 5CUMBRES
+                </a>
+                <p class="text-gray-500 text-xs leading-relaxed">
+                    Agencia de turismo aventura habilitada en Córdoba. Pasión por la montaña y seguridad profesional.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase text-sm mb-4">Navegación</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#hero" class="hover:text-neon-orange">Inicio</a></li>
+                    <li><a href="#catalog" class="hover:text-neon-orange">Expediciones</a></li>
+                    <li><a href="#faq" class="hover:text-neon-orange">Preguntas</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase text-sm mb-4">Legal</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Términos y Condiciones</a></li>
+                    <li><a href="#" class="hover:text-white">Política de Riesgos</a></li>
+                    <li><a href="#" class="hover:text-white">Seguros</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase text-sm mb-4">Síguenos</h4>
+                <div class="flex gap-4">
+                    <a href="https://instagram.com/cinco_cumbres_extreme" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/5493544687142" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fa-brands fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 text-center text-xs text-gray-600 font-mono">
+            <p>&copy; 2025 Cinco Cumbres Extreme. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL (Oculto por defecto) -->
+    <div id="modal-overlay" class="modal-overlay fixed inset-0 z-[70] bg-black/90 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-4">
+        <div id="modal-container" class="modal-content bg-stone w-full md:max-w-2xl h-[85vh] md:h-auto md:max-h-[90vh] rounded-t-2xl md:rounded-2xl overflow-y-auto relative border border-white/10 shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-20 w-10 h-10 bg-black/50 text-white rounded-full flex items-center justify-center hover:bg-neon-orange transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-body">
+                <!-- El contenido se inyecta con JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- LOADER ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => { loader.style.visibility = 'hidden'; }, 600);
+            }, 1000);
+        });
+
+        // --- MOBILE MENU ---
+        function closeMenu() {
+            document.getElementById('mobile-menu').classList.add('translate-x-full');
+        }
+
+        // --- SCROLL REVEAL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        });
+        document.querySelectorAll('h2, p, .glass-card').forEach((el) => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+
+        // --- FAQ ACCORDION ---
+        function toggleAccordion(btn) {
+            const item = btn.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        // --- DATA DE EXCURSIONES ---
+        const tours = {
+            'champa': {
+                title: 'Cerro Champaquí',
+                subtitle: '3 Días de Expedición',
+                img: 'https://i.pinimg.com/1200x/d3/c9/ee/d3c9eed85cabf125d1e8ecc23e60c97e.jpg',
+                desc: 'La experiencia cumbre de Córdoba. Comenzamos en Villa Alpina, ascendemos hasta los refugios de base, hacemos cumbre al segundo día viendo amanecer sobre el valle, y descendemos el tercer día. Incluye todas las comidas, seguros, guías y alojamiento en refugio.',
+                details: ['Dificultad: Alta', 'Pensión Completa', 'Refugio Incluido']
+            },
+            'remanso': {
+                title: 'Remanso Cuadrado',
+                subtitle: 'Trekking Acuático',
+                img: 'https://i.pinimg.com/736x/c5/b3/d3/c5b3d3c1b5764e6617cf9f23d58531cf.jpg',
+                desc: 'Una caminata ideal para el verano. Nos adentramos en quebradas profundas para encontrar el famoso Remanso Cuadrado, una olla natural perfecta para nadar. Paisajes verdes y mucha agua.',
+                details: ['Dificultad: Media', 'Día Completo', 'Incluye Merienda']
+            },
+            'atardecer': {
+                title: 'Atardecer Serrano',
+                subtitle: 'Caminata Nocturna',
+                img: 'https://i.pinimg.com/736x/d5/a1/f2/d5a1f2ad6168a0aa1f7f99a10c758e43.jpg',
+                desc: 'Caminata corta de ascenso para posicionarnos en un mirador estratégico y ver la caída del sol sobre el valle de Traslasierra. Regreso nocturno con linternas.',
+                details: ['Dificultad: Baja', '4 Horas', 'Ideal Fotos']
+            }
+        };
+
+        // --- MODAL LOGIC ---
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(id) {
+            const data = tours[id];
+            modalBody.innerHTML = `
+                <div class="relative h-64 md:h-72">
+                    <img src="${data.img}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone to-transparent"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="text-neon-orange font-mono text-xs uppercase bg-black/50 px-2 py-1 rounded">${data.subtitle}</span>
+                        <h2 class="font-display text-3xl font-bold text-white mt-2">${data.title}</h2>
+                    </div>
+                </div>
+                <div class="p-6 md:p-8">
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        ${data.details.map(d => `<span class="px-3 py-1 border border-white/20 rounded-full text-xs text-gray-300">${d}</span>`).join('')}
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-8 text-sm md:text-base">${data.desc}</p>
+                    <a href="https://wa.me/5493544687142?text=Hola,%20quiero%20info%20sobre%20${encodeURIComponent(data.title)}" class="block w-full text-center bg-neon-orange text-black font-bold py-4 rounded hover:bg-white transition-colors uppercase tracking-wider">
+                        Consultar Disponibilidad
+                    </a>
+                </div>
+            `;
+            modalOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // --- WHATSAPP FORM ---
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const tour = document.getElementById('tour-select').value;
+            const text = `Hola, soy ${name}. Quisiera información sobre la excursión: ${tour}.`;
+            window.open(`https://wa.me/5493544687142?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
